@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You My Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Dancing Script', cursive;
+      background: lavender;
+      color: #4b2e83;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      font-size: 2em;
+    }
+    .hearts {
+      font-size: 2em;
+      color: red;
+    }
+    .container {
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input[type=password] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      width: 60%;
+      font-size: 1em;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #a64ca6;
+      color: white;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button:hover {
+      background: #8a2be2;
+    }
+    h2 {
+      color: #6a0dad;
+    }
+    audio {
+      margin: 10px 0;
+      width: 100%;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hearts">💜 💜 💜</div>
+    Welcome my love, enjoy your stay
+  </header>
+
+  <!-- PASSWORD INPUT -->
+  <div class="container" id="password-box">
+    <p>Enter the secret code</p>
+    <input type="password" id="secret" placeholder="****">
+    <br>
+    <button onclick="checkPassword()">Open</button>
+  </div>
+
+  <!-- LETTER -->
+  <div class="container hidden" id="letter">
+    <h2>Hi Lovey 💌</h2>
+    <p>
+      Hi lovey, I know lately it’s been hard for both of us pero u still choose me always :&lt;  
+      Thank you for never giving up on us kahit na may mga times na parang ang bigat at ang hirap.  
+      I know I’m not perfect and I make mistakes, but you still choose to stay, to understand, and to love me.  
+      That means so much to me more than I can ever put into words.  
+    </p>
+    <p>
+      Ikaw yung safe place ko, the one I want to run to no matter what happens.  
+      Kahit anong hirap, kahit ilang tampuhan, ikaw at ikaw pa rin yung pipiliin ko.  
+      I promise to love you through the hard days, celebrate with you on the good days, and hold on to you every single day in between.  
+    </p>
+    <p>
+      Mahal na mahal kita, always and forever. 💕
+    </p>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="container hidden" id="music">
+    <h2>🎶 Our Songs 🎶</h2>
+
+    <!-- Hidden Background Music -->
+    <audio id="bg-music" autoplay loop class="hidden">
+      <source src="songs/pag-ibig-ikaw-at-ako.mp3" type="audio/mpeg">
+    </audio>
+
+    <h3>Playlist</h3>
+    <audio controls>
+      <source src="songs/pag-ibig-ikaw-at-ako.mp3" type="audio/mpeg">
+    </audio>
+    <audio controls>
+      <source src="songs/museo.mp3" type="audio/mpeg">
+    </audio>
+    <audio controls>
+      <source src="songs/kusapiling-b.mp3" type="audio/mpeg">
+    </audio>
+    <audio controls>
+      <source src="songs/dito-ka-sakin.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById('secret').value;
+      const password = "luvleyfey"; // secret code
+
+      if (input === password) {
+        document.getElementById('password-box').classList.add('hidden');
+        document.getElementById('letter').classList.remove('hidden');
+        document.getElementById('music').classList.remove('hidden');
+
+        // Fade-in background music
+        const bgMusic = document.getElementById('bg-music');
+        bgMusic.volume = 0; 
+        bgMusic.play();
+
+        let fadeIn = setInterval(() => {
+          if (bgMusic.volume < 1) {
+            bgMusic.volume = Math.min(bgMusic.volume + 0.05, 1);
+          } else {
+            clearInterval(fadeIn);
+          }
+        }, 300); // fade in every 300ms
+      } else {
+        alert("Wrong password! Try again 💜");
+      }
+    }
+  </script>
+</body>
+</html>
